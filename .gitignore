@@ -30,3 +30,12 @@ desktop.ini
 # Temporary files
 *.tmp
 *.log
+
+# Supabase local configuration
+config.js
+.env
+.env.*
+!.env.example
+
+# Generated deployment files
+dist/

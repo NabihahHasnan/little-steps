@@ -1,0 +1,103 @@
+
+name: Deploy Little Steps to GitHub Pages
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Prepare website files
+        run: |
+          mkdir -p dist
+
+          cp index.html manifest.json sw.js dist/
+
+          for file in *.js *.css *.png *.svg *.ico; do
+            if [ -f "$file" ]; then
+              cp "$file" dist/
+            fi
+          done
+
+          for folder in assets css js; do
+            if [ -d "$folder" ]; then
+              cp -r "$folder" dist/
+            fi
+          done
+
+          rm -f dist/config.example.js
+          touch dist/.nojekyll
+
+      - name: Generate Supabase configuration
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_KEY: ${{ secrets.SUPABASE_PUBLISHABLE_KEY }}
+        run: |
+          python3 - <<'PY'
+          import os
+          import json
+          from pathlib import Path
+
+          url = os.environ["SUPABASE_URL"]
+          key = os.environ["SUPABASE_KEY"]
+
+          if not url.startswith("https://"):
+              raise SystemExit("Invalid Supabase URL")
+
+          if not key.startswith("sb_publishable_"):
+              raise SystemExit("A publishable key is required")
+
+          config = {
+              "url": url,
+              "key": key
+          }
+
+          content = (
+              "window.LITTLE_STEPS_CONFIG = "
+              + json.dumps(config)
+              + ";\n"
+          )
+
+          Path("dist/config.js").write_text(content)
+
+          if Path("dist/js").is_dir():
+              Path("dist/js/config.js").write_text(content)
+          PY
+
+      - name: Upload website artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
