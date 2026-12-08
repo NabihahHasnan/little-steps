@@ -1,0 +1,32 @@
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+config.local.js
+secrets.json
+*.pem
+*.key
+
+# Private documents and local data
+private/
+uploads/
+receipts/
+backups/
+exports/
+*.zip
+
+# Dependencies
+node_modules/
+
+# IDE settings
+.vscode/
+.idea/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Temporary files
+*.tmp
+*.log

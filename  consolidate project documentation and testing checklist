@@ -1,0 +1,306 @@
+[1mdiff --git a/CHANGELOG.md b/CHANGELOG.md[m
+[1mnew file mode 100644[m
+[1mindex 0000000..c72e783[m
+[1m--- /dev/null[m
+[1m+++ b/CHANGELOG.md[m
+[36m@@ -0,0 +1,25 @@[m
+[32m+[m[32m# Changelog[m
+[32m+[m
+[32m+[m[32m## 3.1.1 — Documentation cleanup (documentation only)[m
+[32m+[m[32m- Consolidated setup, database, deployment, testing and feature documentation.[m
+[32m+[m[32m- No application or database changes included in this pack.[m
+[32m+[m
+[32m+[m[32m## 3.1 — Parent sign-in[m
+[32m+[m[32m- Remember me, show/hide password, recovery and password reset flows; refreshed login UI.[m
+[32m+[m[32m- No SQL changes. Native biometrics/passkeys not implemented.[m
+[32m+[m
+[32m+[m[32m## 3.0 — Growing Together[m
+[32m+[m[32m- Nunito/Inter typography, locally authored SVG icons, responsive layouts and child-specific blue/coral themes with manual overrides.[m
+[32m+[m[32m- `migration-v3.sql` adds gender and theme columns.[m
+[32m+[m
+[32m+[m[32m## 2.1 — Coral Edition[m
+[32m+[m[32m- Coral/pastel visual refresh, desktop sidebar and mobile bottom navigation; no schema changes.[m
+[32m+[m
+[32m+[m[32m## 2.0 — Family journal[m
+[32m+[m[32m- Multiple children, milestones, classes, health, insurance, personal records and annual receipt archives.[m
+[32m+[m[32m- Shared templates and child-specific records; private `family-private` storage bucket.[m
+[32m+[m
+[32m+[m[32m## 1.0 — Learning tracker[m
+[32m+[m[32m- Books, lessons, progress, skills, revision and CSV export.[m
+[32m+[m
+[32m+[m[32mAll listed releases require live feature/security verification before production use.[m
+[1mdiff --git a/README.md b/README.md[m
+[1mindex a46a32d..136414b 100644[m
+[1m--- a/README.md[m
+[1m+++ b/README.md[m
+[36m@@ -1,36 +1,20 @@[m
+[31m-# Little Steps — family learning journal[m
+[31m-A mobile-first static PWA, with a browser-only demo and optional shared Supabase backend. Dedicated to one family. No build step.[m
+[32m+[m[32m# Little Steps — Growing Together[m
+ [m
+[31m-## 1. Try it on your computer[m
+[31m-Unzip into a folder, open that folder in VS Code, and in the terminal run:[m
+[32m+[m[32mA mobile-first family learning, development and administration PWA. Version 3.1; development preview. Designed for one family, multiple children and separate Ibu/Ayah accounts.[m
+ [m
+[31m-    python -m http.server 8000[m
+[32m+[m[32m## Quick start[m
+[32m+[m[32mOpen the application folder in VS Code and run `python -m http.server 8000`. Visit http://localhost:8000/. No build step is required. Preserve your existing `config.js` when upgrading.[m
+ [m
+[31m-Open http://localhost:8000. The starter library has five books inferred from your photo and two placeholder reading books (Iqra 1 and Bacaan BM). Edit their names, page totals and photos. No actual learning history has been assumed. Demo entries stay in the current browser and are NOT transferred automatically to the cloud. Export any demo history you wish to keep.[m
+[32m+[m[32m## Documentation[m
+[32m+[m[32m- [Local setup](docs/SETUP.md)[m
+[32m+[m[32m- [Supabase setup and security](docs/SUPABASE.md)[m
+[32m+[m[32m- [GitHub Pages deployment](docs/DEPLOYMENT.md)[m
+[32m+[m[32m- [Testing checklist](docs/TESTING.md)[m
+[32m+[m[32m- [Features and limitations](docs/FEATURES.md)[m
+[32m+[m[32m- [Version history](CHANGELOG.md)[m
+ [m
+[31m-## 2. Set up shared access[m
+[31m-1. Create a dedicated project at https://supabase.com/dashboard.[m
+[31m-2. Open SQL Editor, paste schema.sql and run it once. It creates tables, access policies and starter book records.[m
+[31m-3. In Authentication → Users, create two email/password users (Mama and Papa), confirming the email if prompted. Copy each user's UUID. Do not put passwords in source code. Disable public sign-ups in Authentication settings. This does not replace database authorization.[m
+[31m-4. Run this separately in SQL Editor, replacing the placeholders with the two actual UUIDs:[m
+[32m+[m[32m## Architecture[m
+[32m+[m[32mStatic HTML/CSS/JavaScript, Supabase Auth/PostgreSQL/private Storage, GitHub Pages, PWA app-shell caching. Shared book and milestone templates; child-specific learning and family records. Browser demo data is local, not automatically transferred to the cloud.[m
+ [m
+[31m-    insert into public.parents(id,name) values ('MAMA-USER-UUID','Mama'),('PAPA-USER-UUID','Papa');[m
+[31m-[m
+[31m-5. Open the project Connect/API settings and copy the project URL and **publishable key** (legacy anon key also works). Edit config.js:[m
+[31m-[m
+[31m-    window.LITTLE_STEPS_CONFIG = { url: 'https://YOUR-PROJECT.supabase.co', key: 'YOUR-PUBLISHABLE-KEY' };[m
+[31m-[m
+[31m-Never use a secret or service_role key. The publishable key is intentionally browser-visible; access is controlled by SQL policies. Both enrolled accounts can edit all family records. Only the database administrator can enroll more parents. Do not reuse this schema for unrelated families.[m
+[31m-6. Test locally: sign in as Mama, log a lesson, sign out, sign in as Papa and check that the entry is visible. Confirm an unenrolled account cannot read data. Do not publish real child data until these checks pass.[m
+[31m-[m
+[31m-## 3. Deploy to GitHub Pages[m
+[31m-1. Create a GitHub repository named little-steps. Upload the contents of this folder (index.html must be at repository root). Do not upload exports, family photos, passwords or real data to the repository. config.js should contain only the public key and URL.[m
+[31m-2. Repository Settings → Pages → Deploy from a branch → main / (root) → Save.[m
+[31m-3. Open the URL shown by GitHub, typically https://YOUR-USERNAME.github.io/little-steps/ . Share the URL privately with your husband; the site itself is public but the shared data requires enrollment and login.[m
+[31m-4. Open the site on a phone. iPhone: Safari → Share → Add to Home Screen. Android: Chrome menu → Install app or Add to Home screen (wording varies).[m
+[31m-[m
+[31m-## Daily use[m
+[31m-Log a lesson, choose a book or free play, add the skill, pages, understanding, minutes and optional mood/notes. Mark pages complete only when intended. Repeating a completed page does not inflate progress: the dashboard counts unique numeric pages and finds the first uncompleted page. Page totals are optional. Use identical skill names for repeat practice so the latest outcome is grouped correctly. Revisions show skills whose latest observation is With help or Needs practice. Chinese is recorded as the printed language only, not a subject. Photos are resized and saved in the access-controlled database rather than the public repository.[m
+[31m-[m
+[31m-## Limitations and checks[m
+[31m-Cloud sync uses refresh/reopening and reload after saving, not live push. Internet is required for cloud access; the PWA includes an app-shell service worker, not an offline cloud editing queue. The CSV exports lessons (not a complete database backup). Calendar shows daily counts; history provides filtering and editing. No public registration, no automated grading. This version has JavaScript syntax checks, not live Supabase or physical-device testing. Test your configured deployment before relying on it. Use your Supabase database backup options for a fuller backup. The photo field supports JPEG/PNG/WebP; some iPhones may need photos converted from HEIC. Supabase docs: https://supabase.com/docs/reference/javascript/initializing and https://supabase.com/docs/guides/database/postgres/row-level-security .[m
+[32m+[m[32m## Privacy[m
+[32m+[m[32mUse only a publishable or legacy anon key in frontend configuration. Never commit private documents, real child data, passwords or secret/service-role keys. Use dummy records until access controls have been tested. This release has not been verified against a live Supabase project or physical devices.[m
+[1mdiff --git a/docs/DEPLOYMENT.md b/docs/DEPLOYMENT.md[m
+[1mnew file mode 100644[m
+[1mindex 0000000..defc9c8[m
+[1m--- /dev/null[m
+[1m+++ b/docs/DEPLOYMENT.md[m
+[36m@@ -0,0 +1,27 @@[m
+[32m+[m[32m# GitHub Pages deployment[m
+[32m+[m
+[32m+[m[32m## Before pushing[m
+[32m+[m[32m- Verify `config.js` contains only the project URL and publishable/anon key. It is needed by the static site; do not ignore it without a replacement configuration mechanism.[m
+[32m+[m[32m- Check `git status` and `git diff --cached` for secrets, personal records, exports and receipts. `.gitignore` does not untrack existing files or erase history.[m
+[32m+[m[32m- Verify RLS and Storage policies before exposing actual records. Use dummy data during testing.[m
+[32m+[m[32m- Keep `index.html` in the published root. Do not publish the ZIP instead of its contents.[m
+[32m+[m
+[32m+[m[32m## Existing repository[m
+[32m+[m[32m```powershell[m
+[32m+[m[32mgit status[m
+[32m+[m[32mgit remote -v[m
+[32m+[m[32mgit add README.md CHANGELOG.md docs/[m
+[32m+[m[32mgit diff --cached[m
+[32m+[m[32mgit commit -m "Organise Little Steps documentation"[m
+[32m+[m[32mgit push[m
+[32m+[m[32m```[m
+[32m+[m[32mStage other reviewed application changes separately as needed. If no repository exists, create an empty `little-steps` repo, initialise Git and configure its remote before pushing.[m
+[32m+[m
+[32m+[m[32m## Pages settings[m
+[32m+[m[32mRepository Settings > Pages > Deploy from a branch > main > /(root) > Save. Open the URL GitHub reports (typically `https://YOUR-USERNAME.github.io/little-steps/`). Configure Supabase Site URL and redirect URLs accordingly.[m
+[32m+[m
+[32m+[m[32m## Phone installation[m
+[32m+[m[32mAndroid Chrome: menu > Install app or Add to Home screen. iPhone Safari: Share > Add to Home Screen. Test on both phone and PC. The PWA caches the app shell, not private cloud data; full offline editing is not implemented.[m
+[32m+[m
+[32m+[m[32m## Release workflow[m
+[32m+[m[32mTest changes locally or on a development branch with dummy data; merge reviewed changes to main. Keep version history in CHANGELOG.md and track failures in TESTING.md. A development branch alone does not isolate database changes.[m
+[1mdiff --git a/docs/FEATURES.md b/docs/FEATURES.md[m
+[1mnew file mode 100644[m
+[1mindex 0000000..8ef8931[m
+[1m--- /dev/null[m
+[1m+++ b/docs/FEATURES.md[m
+[36m@@ -0,0 +1,29 @@[m
+[32m+[m[32m# Feature specification — v3.1[m
+[32m+[m
+[32m+[m[32mStatus: packaged development preview; live acceptance tests pending.[m
+[32m+[m
+[32m+[m[32m| Module | Included scope |[m
+[32m+[m[32m|---|---|[m
+[32m+[m[32m| Profiles | Child name, nickname, birthdate, automatic age, Instagram, notes, gender/theme; second child added in Settings |[m
+[32m+[m[32m| Learning | Shared book library, language/subject, lesson pages, repeated practice, skills, outcomes, revision and CSV |[m
+[32m+[m[32m| Milestones | Parent-defined reusable age ranges, child-specific observations and history; no seeded clinical milestones |[m
+[32m+[m[32m| Classes | Class details, teacher contact/WhatsApp, schedules, attendance, payment records |[m
+[32m+[m[32m| Calendar | Recurring weekly classes and recorded events |[m
+[32m+[m[32m| Health | Clinic/dental appointments, vaccinations, growth measurements, allergies and medical notes |[m
+[32m+[m[32m| Insurance | Policy and agent details, contact and attachments |[m
+[32m+[m[32m| Personal | Favourites, memories, contacts, routines, clothing sizes, documents |[m
+[32m+[m[32m| Payments | Amounts, dates, categories, multiple attachments and yearly ZIP archive |[m
+[32m+[m[32m| Login | Remembered session, password visibility and recovery/reset flows; parent enrollment required |[m
+[32m+[m[32m| Appearance | Blue/coral automatic theme and overrides, desktop/mobile layouts, local SVG icons, Nunito/Inter fonts |[m
+[32m+[m
+[32m+[m[32m## Annual receipt archiving[m
+[32m+[m[32mFilter by selected child and payment calendar year. Download ZIP with original available files, payment summary and receipt index. Verify the actual downloaded file, save a second backup and optionally an encrypted copy to Telegram manually. Confirm backup location before removing online attachments. Payment data, filename, size and archive reference remain. Re-export cannot reconstruct deleted files. Archive confirmation is session-only. Storage deletion and metadata updates are separate operations; interruption can leave partial completion. Use one parent/device during archiving; large archives are better handled on PC. Test with dummy receipts.[m
+[32m+[m
+[32m+[m[32m## Known limitations / future work[m
+[32m+[m[32m- No live browser, device or Supabase integration verification in supplied release notes.[m
+[32m+[m[32m- No native biometrics/passkeys, full offline editing, live push sync or automatic demo-to-cloud migration.[m
+[32m+[m[32m- No encrypted ZIP generation, archive re-import, automatic backup or full storage dashboard.[m
+[32m+[m[32m- No complete audit history, push reminders, Google Calendar integration, advanced preschool management, clinical reference templates or newly implemented advanced growth charts.[m
+[32m+[m[32m- Book covers are stored in the database; most new modules lack delete UI. Failed metadata saves can leave orphaned uploads.[m
+[32m+[m[32m- Developmental observations are not diagnosis; growth and vaccination records are parent-entered, not clinical recommendations.[m
+[32m+[m[32m- External fonts and CDN libraries need internet on first load; JPEG/PNG/WebP supported, HEIC may need conversion.[m
+[1mdiff --git a/docs/SETUP.md b/docs/SETUP.md[m
+[1mnew file mode 100644[m
+[1mindex 0000000..dcbd013[m
+[1m--- /dev/null[m
+[1m+++ b/docs/SETUP.md[m
+[36m@@ -0,0 +1,20 @@[m
+[32m+[m[32m# Local setup and upgrades[m
+[32m+[m
+[32m+[m[32m1. Back up the project folder, database and any local demo data you want to retain.[m
+[32m+[m[32m2. Open the folder containing `index.html` in VS Code.[m
+[32m+[m[32m3. Preserve your configured `config.js` (public key only). Blank configuration enables local demo mode; demo data is not synced or encrypted.[m
+[32m+[m[32m4. Run:[m
+[32m+[m
+[32m+[m[32m```powershell[m
+[32m+[m[32mpython -m http.server 8000[m
+[32m+[m[32m```[m
+[32m+[m
+[32m+[m[32m5. Open http://localhost:8000/. Use dummy data initially.[m
+[32m+[m[32m6. For stale PWA assets, hard refresh (Ctrl+Shift+R); use DevTools > Application > Service Workers > Update or Unregister if necessary. Do not clear storage if unsynced demo records are needed.[m
+[32m+[m[32m7. In Settings > Family management, enter a test child, birthdate, gender and appearance. Add another child only from Settings.[m
+[32m+[m
+[32m+[m[32m## Project organisation[m
+[32m+[m[32mKeep `index.html`, `manifest.json` and `sw.js` in the root. SQL may be moved into `database/` with migrations and verification scripts in subfolders; Markdown may be moved into `docs/`. Moving runtime JS/CSS/icons requires updating HTML references, manifest, service worker cache and any other asset paths. This documentation pack does not perform that move.[m
+[32m+[m
+[32m+[m[32m## Upgrading to 3.1[m
+[32m+[m[32mThe login update replaces `index.html`, `app.js`, `sw.js` and adds `auth.js`, `auth.css`. Preserve `config.js` and local customisations. No new SQL for v3.1. See [Supabase setup](SUPABASE.md) for earlier migrations.[m
+[1mdiff --git a/docs/SUPABASE.md b/docs/SUPABASE.md[m
+[1mnew file mode 100644[m
+[1mindex 0000000..3c88ea6[m
+[1m--- /dev/null[m
+[1m+++ b/docs/SUPABASE.md[m
+[36m@@ -0,0 +1,49 @@[m
+[32m+[m[32m# Supabase setup and security[m
+[32m+[m
+[32m+[m[32mUse a dedicated single-family Little Steps project, separate from unrelated applications. Both enrolled parents can access all children; this is not a multi-tenant system.[m
+[32m+[m
+[32m+[m[32m## Schema installation[m
+[32m+[m[32m**Important:** In the supplied v3.1 package, `schema.sql` already includes v2 additions. For a NEW project run `schema.sql` once, then `migration-v3.sql`. Do NOT also run `migration-v2.sql`. For a genuine existing v1 database without v2 additions, back up and run `migration-v2.sql`, then v3. For an existing v2 database, run only v3 if needed. Do not reset the database to fix duplicate-table errors.[m
+[32m+[m
+[32m+[m[32mExisting Little Steps setup: the six tables have been observed; verify columns and policies rather than rerunning creation scripts. SQL files can live in `database/` and `database/migrations/` after reorganisation.[m
+[32m+[m
+[32m+[m[32m```sql[m
+[32m+[m[32mSELECT tablename, rowsecurity FROM pg_tables WHERE schemaname='public' ORDER BY tablename;[m
+[32m+[m[32mSELECT column_name, data_type FROM information_schema.columns WHERE table_schema='public' AND table_name='children';[m
+[32m+[m[32mSELECT tablename,policyname,cmd,roles,qual,with_check FROM pg_policies WHERE schemaname='public' ORDER BY tablename,policyname;[m
+[32m+[m[32m```[m
+[32m+[m
+[32m+[m[32mExpected tables: parents, books, lessons, children, milestone_templates, family_records. RLS should be enabled on all six. Verify actual policy conditions and test with unauthorised users.[m
+[32m+[m
+[32m+[m[32m## Parent accounts[m
+[32m+[m[32mCreate Ibu via Authentication > Users, then enroll the actual Auth UUID in SQL Editor. Add Ayah later via administrator invitation/account creation and enrollment. Keep public registration disabled.[m
+[32m+[m
+[32m+[m[32m```sql[m
+[32m+[m[32mINSERT INTO public.parents(id,name) VALUES ('YOUR-AUTH-UUID','Ibu')[m
+[32m+[m[32mON CONFLICT(id) DO UPDATE SET name=EXCLUDED.name;[m
+[32m+[m[32m```[m
+[32m+[m
+[32m+[m[32mDo not commit real UUIDs or account information. Existing Ibu enrollment need not be repeated.[m
+[32m+[m
+[32m+[m[32m## Frontend configuration[m
+[32m+[m[32m```javascript[m
+[32m+[m[32mwindow.LITTLE_STEPS_CONFIG = {[m
+[32m+[m[32m  url: 'https://YOUR-PROJECT.supabase.co',[m
+[32m+[m[32m  key: 'YOUR-PUBLISHABLE-KEY'[m
+[32m+[m[32m};[m
+[32m+[m[32m```[m
+[32m+[m[32mOnly public/publishable or legacy anon credentials may be browser-visible. Revoke/rotate any exposed secret or service-role key. RLS is essential even when the public key is correct.[m
+[32m+[m
+[32m+[m[32m## Storage[m
+[32m+[m[32mCurrent implementation uses ONE private bucket, `family-private`, 15 MiB per file, PDF/JPEG/PNG/WebP. Book covers use the database representation, not a separate storage bucket. Expected storage policies: family_files_read, family_files_insert, family_files_delete; check that they restrict bucket and enrolled parents.[m
+[32m+[m
+[32m+[m[32m```sql[m
+[32m+[m[32mSELECT id,public,file_size_limit,allowed_mime_types FROM storage.buckets;[m
+[32m+[m[32mSELECT policyname,cmd,roles,qual,with_check FROM pg_policies WHERE schemaname='storage' AND tablename='objects';[m
+[32m+[m[32m```[m
+[32m+[m
+[32m+[m[32m## Authentication URLs[m
+[32m+[m[32mAuthentication > URL Configuration: set Site URL to the deployed GitHub Pages URL. Add exact local and deployed redirect URLs, including `/index.html` variants if used. Password recovery may require SMTP configuration. Do not share recovery links.[m
+[32m+[m
+[32m+[m[32m## Backups and archive safety[m
+[32m+[m[32mBack up the database and storage separately. CSV is not a full backup. Verify ZIP downloads and keep a second backup before removing attachments. ZIPs are not encrypted; use external encryption for sensitive archives. See [features](FEATURES.md). Do not use real sensitive data until RLS, storage and both parent access tests pass.[m
+[1mdiff --git a/docs/TESTING.md b/docs/TESTING.md[m
+[1mnew file mode 100644[m
+[1mindex 0000000..3b9d544[m
+[1m--- /dev/null[m
+[1m+++ b/docs/TESTING.md[m
+[36m@@ -0,0 +1,64 @@[m
+[32m+[m[32m# Little Steps — QA checklist[m
+[32m+[m
+[32m+[m[32mVersion 3.1. All tests initially unchecked; mark only after actual verification. Use dummy data until security tests pass. Record device, version, expected/actual result and issue reference; do not commit sensitive screenshots. Login enhancements can be tested at the end, but access-control tests must precede real data entry.[m
+[32m+[m
+[32m+[m[32m## Deployment and interface[m
+[32m+[m
+[32m+[m[32m- [ ] GitHub Pages deployment[m
+[32m+[m[32m- [ ] Responsive desktop layout[m
+[32m+[m[32m- [ ] Responsive mobile layout[m
+[32m+[m[32m- [ ] Supabase connection[m
+[32m+[m
+[32m+[m[32m## Child profiles[m
+[32m+[m
+[32m+[m[32m- [ ] Register child profile[m
+[32m+[m[32m- [ ] Automatic blue theme[m
+[32m+[m[32m- [ ] Multiple-child data separation[m
+[32m+[m
+[32m+[m[32m## Education and development[m
+[32m+[m
+[32m+[m[32m- [ ] Book library and photo upload[m
+[32m+[m[32m- [ ] Daily learning records[m
+[32m+[m[32m- [ ] Learning assessments[m
+[32m+[m[32m- [ ] Age-based milestone filtering[m
+[32m+[m[32m- [ ] Custom milestone templates[m
+[32m+[m
+[32m+[m[32m## Activities[m
+[32m+[m
+[32m+[m[32m- [ ] Class schedules and attendance[m
+[32m+[m[32m- [ ] Calendar[m
+[32m+[m
+[32m+[m[32m## Health and personal records[m
+[32m+[m
+[32m+[m[32m- [ ] Clinic appointments[m
+[32m+[m[32m- [ ] Vaccination records[m
+[32m+[m[32m- [ ] Growth tracker[m
+[32m+[m[32m- [ ] Insurance details[m
+[32m+[m[32m- [ ] Favourite foods and personal profile[m
+[32m+[m
+[32m+[m[32m## Finance and storage[m
+[32m+[m
+[32m+[m[32m- [ ] Payments and receipt uploads[m
+[32m+[m[32m- [ ] Annual ZIP receipt download[m
+[32m+[m[32m- [ ] Archive and storage cleanup using dummy files[m
+[32m+[m
+[32m+[m[32m## Authentication and security[m
+[32m+[m
+[32m+[m[32m- [ ] Unauthenticated database access blocked[m
+[32m+[m[32m- [ ] Unauthorised authenticated accounts blocked[m
+[32m+[m[32m- [ ] Private storage access verified[m
+[32m+[m[32m- [ ] Ibu login and display name[m
+[32m+[m[32m- [ ] Ayah shared access after enrollment[m
+[32m+[m[32m- [ ] Remember me checked / reopen[m
+[32m+[m[32m- [ ] Remember me unchecked / new session[m
+[32m+[m[32m- [ ] Show/hide password[m
+[32m+[m[32m- [ ] Forgot password and reset email[m
+[32m+[m[32m- [ ] Sign out clears sensitive interface data[m
+[32m+[m[32m- [ ] All additional login features[m
+[32m+[m[32m- [ ] PWA home screen installation[m
+[32m+[m
+[32m+[m[32m## Test issue log[m
+[32m+[m
+[32m+[m[32m| ID | Feature | Expected | Actual | Status |[m
+[32m+[m[32m|---|---|---|---|---|[m
+[32m+[m[32m| | | | | |[m
