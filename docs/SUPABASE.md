@@ -1,0 +1,49 @@
+# Supabase setup and security
+
+Use a dedicated single-family Little Steps project, separate from unrelated applications. Both enrolled parents can access all children; this is not a multi-tenant system.
+
+## Schema installation
+**Important:** In the supplied v3.1 package, `schema.sql` already includes v2 additions. For a NEW project run `schema.sql` once, then `migration-v3.sql`. Do NOT also run `migration-v2.sql`. For a genuine existing v1 database without v2 additions, back up and run `migration-v2.sql`, then v3. For an existing v2 database, run only v3 if needed. Do not reset the database to fix duplicate-table errors.
+
+Existing Little Steps setup: the six tables have been observed; verify columns and policies rather than rerunning creation scripts. SQL files can live in `database/` and `database/migrations/` after reorganisation.
+
+```sql
+SELECT tablename, rowsecurity FROM pg_tables WHERE schemaname='public' ORDER BY tablename;
+SELECT column_name, data_type FROM information_schema.columns WHERE table_schema='public' AND table_name='children';
+SELECT tablename,policyname,cmd,roles,qual,with_check FROM pg_policies WHERE schemaname='public' ORDER BY tablename,policyname;
+```
+
+Expected tables: parents, books, lessons, children, milestone_templates, family_records. RLS should be enabled on all six. Verify actual policy conditions and test with unauthorised users.
+
+## Parent accounts
+Create Ibu via Authentication > Users, then enroll the actual Auth UUID in SQL Editor. Add Ayah later via administrator invitation/account creation and enrollment. Keep public registration disabled.
+
+```sql
+INSERT INTO public.parents(id,name) VALUES ('YOUR-AUTH-UUID','Ibu')
+ON CONFLICT(id) DO UPDATE SET name=EXCLUDED.name;
+```
+
+Do not commit real UUIDs or account information. Existing Ibu enrollment need not be repeated.
+
+## Frontend configuration
+```javascript
+window.LITTLE_STEPS_CONFIG = {
+  url: 'https://YOUR-PROJECT.supabase.co',
+  key: 'YOUR-PUBLISHABLE-KEY'
+};
+```
+Only public/publishable or legacy anon credentials may be browser-visible. Revoke/rotate any exposed secret or service-role key. RLS is essential even when the public key is correct.
+
+## Storage
+Current implementation uses ONE private bucket, `family-private`, 15 MiB per file, PDF/JPEG/PNG/WebP. Book covers use the database representation, not a separate storage bucket. Expected storage policies: family_files_read, family_files_insert, family_files_delete; check that they restrict bucket and enrolled parents.
+
+```sql
+SELECT id,public,file_size_limit,allowed_mime_types FROM storage.buckets;
+SELECT policyname,cmd,roles,qual,with_check FROM pg_policies WHERE schemaname='storage' AND tablename='objects';
+```
+
+## Authentication URLs
+Authentication > URL Configuration: set Site URL to the deployed GitHub Pages URL. Add exact local and deployed redirect URLs, including `/index.html` variants if used. Password recovery may require SMTP configuration. Do not share recovery links.
+
+## Backups and archive safety
+Back up the database and storage separately. CSV is not a full backup. Verify ZIP downloads and keep a second backup before removing attachments. ZIPs are not encrypted; use external encryption for sensitive archives. See [features](FEATURES.md). Do not use real sensitive data until RLS, storage and both parent access tests pass.
