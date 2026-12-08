@@ -45,7 +45,7 @@ jobs:
             fi
           done
 
-          rm -f dist/config.example.js
+          rm -f dist/config.example.js dist/config.js dist/js/config.js
           touch dist/.nojekyll
 
       - name: Generate Supabase configuration
@@ -78,7 +78,7 @@ jobs:
               + ";\n"
           )
 
-          Path("dist/config.js").write_text(content)
+          Path("dist/js/config.js").write_text(content)
 
           if Path("dist/js").is_dir():
               Path("dist/js/config.js").write_text(content)
