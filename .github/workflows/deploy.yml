@@ -24,6 +24,18 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Run tests
+        run: |
+          for t in tests/*.test.cjs; do
+            echo "Running $t"
+            node "$t"
+          done
+
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
 
