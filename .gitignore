@@ -39,3 +39,6 @@ config.js
 
 # Generated deployment files
 dist/
+# Design reference material (not part of the app)
+reference_*.png
+reference_*.mp4

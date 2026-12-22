@@ -86,13 +86,13 @@
 }
 .auth-submit {
   min-height: 48px;
-  background: var(--primary-dark, #3779bf) !important;
-  color: white !important;
+  background: var(--ink, #161616) !important;
+  color: var(--lime, #fff) !important;
 }
 .auth-link {
   width: 100%;
   margin-top: 8px;
-  color: var(--primary-dark, #3779bf) !important;
+  color: var(--ink, #3779bf) !important;
 }
 .auth-card #authMessage {
   margin: 0;

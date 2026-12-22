@@ -1,11 +1,11 @@
 {
-  "name": "Little Steps \u2013 Family Learning Journal",
+  "name": "Little Steps – Family Learning Journal",
   "short_name": "Little Steps",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#f5f8fd",
-  "theme_color": "#639fe5",
+  "background_color": "#f4f3ee",
+  "theme_color": "#f4f3ee",
   "icons": [
     {
       "src": "assets/icons/icon-192.png",
@@ -17,5 +17,14 @@
       "sizes": "512x512",
       "type": "image/png"
     }
-  ]
+  ],
+  "share_target": {
+    "action": "./",
+    "method": "GET",
+    "params": {
+      "title": "title",
+      "text": "text",
+      "url": "url"
+    }
+  }
 }

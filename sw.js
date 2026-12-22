@@ -1,4 +1,4 @@
-const CACHE = 'little-steps-shell-v32-classes';
+const CACHE = 'little-steps-shell-v39-milestones';
 const SHELL = [
   './',
   './index.html',
@@ -11,6 +11,16 @@ const SHELL = [
   './js/family.js',
   './js/classes.js',
   './css/classes.css',
+  './js/dashboard.js',
+  './js/household.js',
+  './js/household-more.js',
+  './js/extras.js',
+  './js/wishlist.js',
+  './js/milestones-io.js',
+  './assets/templates/milestone-templates.csv',
+  './css/extras.css',
+  './css/dashboard.css',
+  './css/theme.css',
   './manifest.json',
   './assets/icons/icon-192.png',
   './assets/icons/icon-512.png',
@@ -44,4 +54,15 @@ self.addEventListener('fetch', (e) => {
   )
     return;
   e.respondWith(fetch(e.request).catch(() => caches.match(e.request)));
+});
+
+// Tapping a reminder opens (or focuses) the app.
+self.addEventListener('notificationclick', (e) => {
+  e.notification.close();
+  e.waitUntil(
+    self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then((list) => {
+      for (const c of list) if ('focus' in c) return c.focus();
+      return self.clients.openWindow(self.registration.scope);
+    }),
+  );
 });

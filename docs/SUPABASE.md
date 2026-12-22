@@ -15,6 +15,19 @@ SELECT tablename,policyname,cmd,roles,qual,with_check FROM pg_policies WHERE sch
 
 Expected tables: parents, books, lessons, children, milestone_templates, family_records. RLS should be enabled on all six. Verify actual policy conditions and test with unauthorised users.
 
+## Upgrading an existing database
+Run each migration once, in order, in the SQL Editor. Each one is safe to rerun.
+
+| Version | File | What it does |
+| --- | --- | --- |
+| 3.2 | `database/migrations/migration-v3.2.sql` | Class session uniqueness and package credit checks |
+| 3.3 | `database/migrations/migration-v3.3.sql` | Allows quick logs (`kind = 'log'`: feed, diaper, sleep, temperature, medicine) in `family_records` |
+| 3.5 – 3.7 | `database/migrations/migration-v3.5.sql` | Adds `household_items` (Tasks, Restock, Bills, Tax relief, Yearly dates, Wishlist) with the same family-only access rules |
+
+**Shortcut:** `database/PENDING-run-in-supabase.sql` contains 3.3 and 3.5–3.7 together. Paste the whole file into the SQL Editor and run it once; it is safe to rerun.
+
+Until 3.3 is applied, saving a quick log shows a message asking you to run it; everything else keeps working. Quick logs use the existing `family_records` RLS policies; no new tables or policies.
+
 ## Parent accounts
 Create Ibu via Authentication > Users, then enroll the actual Auth UUID in SQL Editor. Add Ayah later via administrator invitation/account creation and enrollment. Keep public registration disabled.
 

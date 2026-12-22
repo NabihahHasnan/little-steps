@@ -1,0 +1,510 @@
+/*
+ * Little Steps 3.4 design system: "paper & ink".
+ * Off-white paper, 2px ink outlines, hard offset shadows, pastel fills, black pill buttons.
+ * Loaded last so it restyles every older screen too. Child colours arrive as --child / --child-soft.
+ */
+:root,
+:root[data-theme] {
+  --paper: #f4f3ee;
+  --ink: #161616;
+  --ink-2: #3b3b38;
+  --muted: #6b6a64;
+  --line: #dddbd2;
+  --white: #fff;
+  --lime: #c8f169;
+  --lavender: #e4dcff;
+  --sky: #d3e8ff;
+  --pink: #ffd6de;
+  --butter: #fff0b3;
+  --mint: #cff1de;
+  --peach: #ffe2c6;
+  --danger: #d6324a;
+  --border: 2px solid var(--ink);
+  --shadow: 3px 3px 0 var(--ink);
+  --shadow-sm: 2px 2px 0 var(--ink);
+  --radius: 20px;
+  /* older stylesheets read these */
+  --primary: var(--ink);
+  --accent: var(--ink);
+  --soft: #ecebe4;
+  --bg: var(--paper);
+  --green: var(--ink);
+  --head: 'Bricolage Grotesque', 'Inter', system-ui, sans-serif;
+}
+
+/* ---------- base ---------- */
+html {
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family:
+    'Inter',
+    system-ui,
+    -apple-system,
+    'Segoe UI',
+    sans-serif;
+  font-size: 15px;
+  -webkit-tap-highlight-color: transparent;
+}
+h1,
+h2,
+h3,
+.brand,
+.mobilebrand,
+.metric strong,
+.cs-num,
+.hero h2 {
+  font-family: var(--head);
+  color: var(--ink);
+  letter-spacing: -0.02em;
+}
+h2 {
+  font-size: 21px;
+  font-weight: 800;
+}
+h3 {
+  font-weight: 700;
+}
+.muted,
+.caption,
+small {
+  color: var(--muted);
+}
+a.link {
+  color: var(--ink);
+  font-weight: 650;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+::selection {
+  background: var(--lime);
+}
+
+/* ---------- buttons ---------- */
+button {
+  background: var(--fill, var(--ink));
+  color: var(--on-fill, var(--lime));
+  border: var(--border);
+  border-radius: 999px;
+  padding: 11px 18px;
+  font-weight: 700;
+  min-height: 44px;
+  box-shadow: none;
+  transition:
+    transform 0.08s,
+    box-shadow 0.08s;
+}
+button:hover {
+  filter: none;
+}
+button:active:not(:disabled) {
+  transform: translate(1px, 1px);
+}
+.quiet,
+button.quiet {
+  background: var(--white);
+  color: var(--ink);
+  border: var(--border);
+}
+.danger,
+button.danger {
+  background: var(--pink);
+  color: var(--ink);
+  border: var(--border);
+}
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--lime);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 5px var(--ink);
+}
+
+/* ---------- form controls ---------- */
+input,
+select,
+textarea {
+  border: var(--border);
+  border-radius: 14px;
+  background: var(--white);
+  color: var(--ink);
+  min-height: 48px;
+  padding: 11px 14px;
+  font-size: 16px; /* stops iOS zooming into fields */
+}
+textarea {
+  min-height: 84px;
+}
+input[type='checkbox'],
+input[type='radio'] {
+  min-height: 0;
+  accent-color: var(--ink);
+}
+label {
+  font-weight: 700;
+  font-size: 13px;
+  color: var(--ink-2);
+}
+
+/* ---------- surfaces ---------- */
+.card,
+.cs-payment > .card {
+  background: var(--white);
+  border: var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+.item {
+  border-color: var(--line);
+}
+.tag {
+  background: var(--white);
+  color: var(--ink);
+  border: 1.5px solid var(--ink);
+  border-radius: 999px;
+  font-weight: 650;
+  font-size: 12px;
+  padding: 2px 9px;
+}
+.notice,
+.notice:not(.error) {
+  background: var(--butter);
+  color: var(--ink);
+  border: var(--border);
+  border-radius: 14px;
+  box-shadow: var(--shadow-sm);
+  font-weight: 600;
+}
+.notice.error,
+.error {
+  background: var(--pink);
+  color: var(--ink);
+}
+.empty {
+  color: var(--muted);
+  border: 2px dashed var(--line);
+  border-radius: 14px;
+  padding: 16px;
+  text-align: center;
+  background: transparent;
+}
+.bar {
+  background: #ecebe4;
+  border: 1.5px solid var(--ink);
+  height: 12px;
+  border-radius: 999px;
+}
+.bar b {
+  background: var(--lime);
+  border-right: 1.5px solid var(--ink);
+  border-radius: 999px;
+}
+
+/* hero blocks on older screens become pastel panels */
+.hero {
+  background: var(--lavender);
+  color: var(--ink);
+  border: var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+.hero h2,
+.hero p,
+.hero small {
+  color: var(--ink);
+}
+.hero button {
+  background: var(--fill, var(--ink));
+  color: var(--on-fill, var(--lime));
+  box-shadow: none;
+}
+
+/* stat tiles, like the reference's coloured counters */
+.metric {
+  position: relative;
+}
+.metric:nth-child(4n + 1) {
+  background: var(--lime);
+}
+.metric:nth-child(4n + 2) {
+  background: var(--lavender);
+}
+.metric:nth-child(4n + 3) {
+  background: var(--sky);
+}
+.metric:nth-child(4n + 4) {
+  background: var(--pink);
+}
+.metric strong {
+  font-size: 30px;
+}
+.metric small {
+  color: var(--ink-2);
+  font-weight: 600;
+}
+.symbol,
+.metric .symbol,
+.tile .symbol,
+.cs-class .symbol,
+.metric:nth-child(n) .symbol {
+  background: var(--ink);
+  color: var(--white);
+  border-radius: 50%;
+}
+.tile {
+  background: var(--white);
+  color: var(--ink);
+}
+
+/* ---------- layout chrome ---------- */
+aside {
+  background: var(--paper);
+  border-right: var(--border);
+}
+.brand span,
+.mobilebrand span {
+  background: var(--lime);
+  color: var(--ink);
+  border: var(--border);
+}
+.brand small,
+.sidefoot {
+  color: var(--muted);
+}
+nav button {
+  background: transparent;
+  color: var(--ink-2);
+  border: 2px solid transparent;
+  border-radius: 14px;
+  min-height: 44px;
+}
+nav button.active {
+  background: var(--lime);
+  color: var(--ink);
+  border-color: var(--ink);
+}
+.navgroup > small {
+  color: var(--muted);
+}
+header h1 {
+  font-family: var(--head);
+  font-weight: 800;
+  font-size: 30px;
+}
+header small {
+  color: var(--muted);
+  font-weight: 600;
+}
+#sync {
+  width: 44px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+}
+#sync svg {
+  width: 20px;
+  height: 20px;
+}
+
+/* ---------- dialogs: centred card on desktop, bottom sheet on phones ---------- */
+dialog {
+  background: var(--paper);
+  color: var(--ink);
+  border: var(--border);
+  border-radius: 24px;
+  box-shadow: 4px 4px 0 var(--ink);
+  padding: 20px 20px calc(20px + env(safe-area-inset-bottom));
+}
+dialog::backdrop {
+  background: #16161666;
+  backdrop-filter: blur(2px);
+}
+.dialoghead h2 {
+  font-size: 22px;
+}
+.dialoghead button {
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border-radius: 50%;
+  background: var(--white);
+  color: var(--ink);
+}
+form > button[type='submit'],
+.ds-formbtns button[type='submit'] {
+  width: 100%;
+  min-height: 52px;
+  font-size: 16px;
+}
+
+/* ---------- calendar / tables ---------- */
+.day {
+  background: var(--white);
+  border: 1.5px solid var(--line);
+  border-radius: 12px;
+}
+.day.has {
+  background: var(--lime);
+  border-color: var(--ink);
+}
+table th {
+  color: var(--muted);
+}
+
+/* ---------- class screens ---------- */
+.cs-steps .active,
+.cs-weekdays input:checked + span {
+  background: var(--fill, var(--ink));
+  color: var(--on-fill, var(--lime));
+  border-color: var(--ink);
+}
+.cs-preview {
+  background: var(--butter);
+  border: var(--border);
+  border-radius: 14px;
+}
+
+/* ---------- sign-in ---------- */
+.auth-logo {
+  background: var(--lime);
+  color: var(--ink);
+  border: var(--border);
+  box-shadow: var(--shadow);
+}
+.auth-intro h1 {
+  font-family: var(--head);
+}
+.auth-card {
+  background: var(--white);
+}
+.auth-submit {
+  width: 100%;
+}
+
+/* ---------- phones ---------- */
+@media (max-width: 700px) {
+  body {
+    background: var(--paper);
+  }
+  main {
+    padding: calc(10px + env(safe-area-inset-top)) 14px calc(104px + env(safe-area-inset-bottom));
+  }
+  .mobilebrand {
+    display: none;
+  }
+  header {
+    margin-bottom: 14px;
+  }
+  header h1 {
+    font-size: 28px;
+    line-height: 1.1;
+  }
+  header .actions button {
+    min-height: 44px;
+  }
+  .card {
+    border-radius: 18px;
+    padding: 16px;
+  }
+  aside {
+    background: var(--white);
+    border-right: 0;
+    border-top: var(--border);
+    box-shadow: none;
+    padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
+  }
+  nav button {
+    border: 0;
+    min-height: 58px;
+  }
+  nav button.active {
+    background: transparent;
+    border: 0;
+  }
+  nav button.active span {
+    background: var(--lime);
+    border: var(--border);
+    border-radius: 999px;
+  }
+  nav button > span {
+    display: grid;
+    place-items: center;
+    width: 52px;
+    height: 32px;
+    margin: 0 auto;
+    border: 2px solid transparent;
+  }
+  nav button b {
+    font-size: 11px;
+    color: var(--ink);
+  }
+  nav button.mobileadd span {
+    width: 54px;
+    height: 54px;
+    background: var(--fill, var(--ink));
+    color: var(--on-fill, var(--lime));
+    border: var(--border);
+    box-shadow: var(--shadow-sm);
+    margin-top: -18px;
+  }
+  dialog {
+    width: 100%;
+    max-width: 100%;
+    margin: auto 0 0;
+    border-radius: 26px 26px 0 0;
+    border-bottom: 0;
+    box-shadow: none;
+    max-height: 92dvh;
+    padding-top: 26px;
+  }
+  dialog::before {
+    content: '';
+    position: absolute;
+    top: 9px;
+    left: 50%;
+    width: 44px;
+    height: 5px;
+    margin-left: -22px;
+    border-radius: 9px;
+    background: #c9c7bd;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+/* sign-in: keep Show/Hide inside the password field, vertically centred */
+.auth-password button {
+  top: 6px;
+  bottom: 6px;
+  right: 6px;
+  min-height: 0;
+  height: auto;
+  padding: 0 14px;
+  font-size: 13px;
+  border-width: 1.5px;
+}
+.auth-password input {
+  padding-right: 84px;
+}
+/* refresh: hidden on the sign-in screen, spins while loading */
+#sync[hidden],
+#add[hidden] {
+  display: none;
+}
+#sync.busy svg {
+  animation: ds-spin 0.8s linear infinite;
+}
+@keyframes ds-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

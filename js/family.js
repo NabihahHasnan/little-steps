@@ -380,7 +380,8 @@ function familyRender(v, html) {
           `<button class="card tile" data-view="${v}"><span class="symbol">${svgIcon(viewIcons[v])}</span><span class="tiletext"><strong>${navNames[v] || v}</strong><small>${descriptions[v] || 'View records'}</small></span></button>`,
       )
       .join('')}</div>`;
-  return profile + html;
+  // dashboard.js supplies the child header / tabs; fall back to the old profile strip.
+  return (window.lsChildHeader ? window.lsChildHeader(v) : profile) + html;
 }
 function openFamily(kind, id, link) {
   let r =

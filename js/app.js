@@ -25,7 +25,13 @@ const date = () => {
   let d = new Date();
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 };
-const uid = () => crypto.randomUUID();
+// randomUUID only exists on https/localhost; getRandomValues works everywhere (e.g. LAN testing).
+const uid = () =>
+  crypto.randomUUID
+    ? crypto.randomUUID()
+    : '10000000-1000-4000-8000-100000000000'.replace(/[018]/g, (c) =>
+        (c ^ (crypto.getRandomValues(new Uint8Array(1))[0] & (15 >> (c / 4)))).toString(16),
+      );
 let books = [],
   lessons = [],
   allLessons = [],

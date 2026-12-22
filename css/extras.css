@@ -1,0 +1,602 @@
+/* Little Steps 3.6: Bills, Tax relief, Yearly dates, vaccines, temperature chart, album,
+   search, reminders, and dark mode. Loaded after theme.css. */
+
+/* ---------- Bills / tax ---------- */
+.hh-progress.tint-butter {
+  background: var(--butter);
+}
+.hh-progress.tint-mint {
+  background: var(--mint);
+}
+.hh-progress.tint-peach {
+  background: var(--peach);
+}
+.card.hh-relief {
+  padding: 0;
+  margin-bottom: 12px;
+}
+.hh-relief summary {
+  display: grid;
+  gap: 8px;
+  padding: 14px 16px;
+  cursor: pointer;
+  list-style: none;
+}
+.hh-relief summary::-webkit-details-marker {
+  display: none;
+}
+.hh-relief[open] summary {
+  border-bottom: 1.5px dashed var(--line);
+}
+.hh-relief > :not(summary) {
+  margin-left: 16px;
+  margin-right: 16px;
+}
+.hh-relief > :last-child {
+  margin-bottom: 12px;
+}
+.hh-relief-head strong {
+  display: block;
+  font-size: 15px;
+}
+.hh-relief-head small {
+  color: var(--muted);
+  font-weight: 600;
+}
+.hh-relief-bar {
+  display: block;
+  height: 10px;
+  border: 1.5px solid var(--ink);
+  border-radius: 999px;
+  background: var(--white);
+  overflow: hidden;
+}
+.hh-relief-bar b {
+  display: block;
+  height: 100%;
+  background: var(--mint-strong, #2f9e6b);
+}
+.hh-claim .hh-body select {
+  margin-top: 6px;
+  min-height: 40px;
+  font-size: 13px;
+}
+.hh-claim > button {
+  flex-shrink: 0;
+}
+.hh-file {
+  margin: 0 6px 6px 0;
+}
+.hh-disclaimer {
+  margin-top: 4px;
+}
+.hh-heads {
+  margin-bottom: 18px;
+}
+
+/* ---------- vaccines ---------- */
+.vx-sum {
+  margin: 12px 0 6px;
+  box-shadow: none;
+}
+.vx-due {
+  color: #9a5b00;
+  font-weight: 700;
+}
+.vx-booked .hh-check {
+  border-style: dashed;
+}
+.vx-later summary {
+  min-height: 44px;
+  padding: 12px 0;
+  cursor: pointer;
+  font-weight: 700;
+  border-top: 1.5px dashed var(--line);
+}
+
+/* ---------- temperature chart ---------- */
+.tc-read {
+  margin: 4px 0 6px;
+}
+.tc-read strong {
+  font: 800 22px/1.2 var(--head);
+}
+.tc-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.tc-grid {
+  stroke: var(--line);
+  stroke-width: 1;
+}
+.tc-ax {
+  fill: var(--muted);
+  font:
+    600 10.5px Inter,
+    sans-serif;
+}
+.tc-zone {
+  fill: var(--danger);
+  opacity: 0.06;
+}
+.tc-fever {
+  stroke: var(--danger);
+  stroke-width: 1.5;
+  stroke-dasharray: 5 4;
+}
+.tc-flab {
+  fill: var(--danger);
+  font:
+    700 10.5px Inter,
+    sans-serif;
+}
+.tc-line {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.tc-hit {
+  fill: transparent;
+}
+.tc-dot {
+  fill: var(--white);
+  stroke: var(--ink);
+  stroke-width: 2;
+}
+.tc-pt.hot .tc-dot {
+  fill: var(--danger);
+  stroke: var(--white);
+}
+.tc-pt {
+  cursor: pointer;
+  outline: none;
+}
+.tc-pt.sel .tc-dot,
+.tc-pt:focus-visible .tc-dot {
+  stroke-width: 3;
+  r: 6.5;
+}
+.tc-med {
+  fill: #2f9e6b;
+}
+.tc-table summary {
+  min-height: 44px;
+  padding: 12px 0 4px;
+  cursor: pointer;
+  font-weight: 700;
+}
+.tc-table table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+.tc-table th,
+.tc-table td {
+  text-align: left;
+  padding: 6px 4px;
+  border-top: 1px solid var(--line);
+}
+
+/* ---------- album ---------- */
+.al-head {
+  margin-bottom: 6px;
+}
+.al-head p {
+  margin: 0;
+}
+.al-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  margin-bottom: 8px;
+}
+@media (min-width: 701px) {
+  .al-grid {
+    grid-template-columns: repeat(5, 1fr);
+  }
+}
+.al-tile {
+  position: relative;
+  aspect-ratio: 1;
+  padding: 0;
+  min-height: 0;
+  border: var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--soft);
+}
+.al-tile img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.al-tile img:not([src]) {
+  visibility: hidden;
+}
+.al-tile.broken::after {
+  content: '⚠';
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+}
+.al-badge {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 1.5px solid #161616;
+  background: var(--lime);
+  color: #161616;
+  font-size: 12px;
+}
+#albumModal #alImg {
+  display: block;
+  width: 100%;
+  max-height: 62vh;
+  object-fit: contain;
+  border-radius: 12px;
+  background: var(--soft);
+}
+
+/* ---------- search ---------- */
+#searchInput {
+  margin-bottom: 8px;
+}
+#searchResults {
+  border: 0;
+  box-shadow: none;
+  padding: 0;
+  background: none;
+}
+@media (min-width: 701px) {
+  #searchModal {
+    width: min(560px, 92vw);
+  }
+}
+
+/* ---------- settings ---------- */
+.ds-settings h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.ds-settings h2 svg {
+  width: 22px;
+  height: 22px;
+}
+.ds-settings .ds-filters {
+  margin-bottom: 4px;
+}
+.ds-switch {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  font-weight: 700;
+}
+.ds-switch input {
+  width: 24px;
+  height: 24px;
+  accent-color: var(--ink);
+}
+.ds-settings [data-rem-ics] {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.ds-settings [data-rem-ics] svg {
+  width: 18px;
+  height: 18px;
+}
+.auth-screen #searchBtn {
+  display: none;
+}
+
+/* =====================================================================
+   Dark mode: same ramps, re-stepped for a dark surface. Ink becomes the light text,
+   pastels become deep tints, and anything filled with ink becomes a lime pill.
+   ===================================================================== */
+:root[data-mode='dark'] {
+  color-scheme: dark;
+  --paper: #121211;
+  --ink: #edebe3;
+  --ink-2: #cfcdc4;
+  --muted: #a09e95;
+  --line: #34332f;
+  --white: #1d1d1b;
+  --soft: #262624;
+  --lavender: #2d2944;
+  --sky: #1c3048;
+  --pink: #47252e;
+  --butter: #3c3518;
+  --mint: #183a2a;
+  --peach: #45301b;
+  --danger: #ff6b7e;
+  --shadow: 3px 3px 0 #000;
+  --shadow-sm: 2px 2px 0 #000;
+  /* things filled with ink (black pills) become lime pills with dark text */
+  --fill: var(--lime);
+  --on-fill: #121211;
+}
+:root[data-mode='dark'] [style*='--child-soft'] {
+  --child-bg: color-mix(in srgb, var(--child-soft) 26%, #1d1d1b);
+}
+/* lime fills keep dark text */
+:root[data-mode='dark']
+  :is(
+    .metric:nth-child(4n + 1),
+    .brand span,
+    .mobilebrand span,
+    nav button.active,
+    nav button.active span,
+    .day.has,
+    .auth-logo,
+    .tint-lime,
+    .ds-sub button.on,
+    .ds-filters button.on,
+    .ds-choice input:checked + span,
+    .ds-pill.on,
+    .ds-toast button,
+    .hh-count,
+    .hh-bar i.on,
+    .hh-row.done .hh-check
+  ) {
+  color: #121211;
+}
+:root[data-mode='dark'] .ds-toast {
+  background: #edebe3;
+  color: #121211;
+}
+:root[data-mode='dark'] .vx-due {
+  color: #ffc46b;
+}
+:root[data-mode='dark'] :is(input, select, textarea) {
+  background: var(--white);
+  color: var(--ink);
+}
+:root[data-mode='dark'] img {
+  filter: brightness(0.92);
+}
+.ls-note {
+  margin: 8px 0;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--muted);
+}
+:root[data-mode='dark'] .ds-ic {
+  background: var(--soft);
+}
+/* avatars keep the child's pastel with dark lettering */
+:root[data-mode='dark'] .ds-avatar:not(.lg) {
+  color: #121211;
+  border-color: #121211;
+}
+.hh-filters button small {
+  display: inline;
+  margin-left: 4px;
+  font-size: 11px;
+  opacity: 0.75;
+}
+#searchModal {
+  min-height: min(80vh, 640px);
+}
+@media (max-width: 700px) {
+  #searchModal {
+    top: 0;
+    bottom: auto;
+    margin-top: max(12px, env(safe-area-inset-top));
+    border-radius: 0 0 24px 24px;
+  }
+}
+
+/* ---------- Wishlist ---------- */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+.hh-progress.tint-pink {
+  background: var(--pink);
+}
+.wl-paste {
+  grid-template-columns: 1fr;
+}
+.wl-pasterow {
+  display: flex;
+  gap: 8px;
+}
+.wl-pasterow input {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+}
+.wl-pasterow button {
+  flex-shrink: 0;
+}
+button.wl-clip {
+  justify-self: start;
+  background: var(--white);
+}
+.wl-pick {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  margin: 2px 0 12px;
+}
+.wl-pick svg {
+  width: 20px;
+  height: 20px;
+}
+.wl-picked {
+  margin: 0 0 12px;
+  padding: 12px 14px;
+  border: var(--border);
+  border-radius: 14px;
+  background: var(--lime);
+  color: #161616;
+}
+.wl-list {
+  display: grid;
+  gap: 12px;
+}
+@media (min-width: 701px) {
+  .wl-list {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+.card.wl-card {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 12px;
+  margin: 0;
+}
+.card.wl-card.picked {
+  outline: 4px solid var(--lime);
+  outline-offset: 2px;
+}
+.wl-thumb {
+  flex-shrink: 0;
+  width: 72px;
+  height: 96px;
+  object-fit: cover;
+  border: var(--border);
+  border-radius: 12px;
+  background: var(--pink);
+}
+.wl-noimg {
+  display: grid;
+  place-items: center;
+  height: 72px;
+}
+.wl-noimg svg {
+  width: 28px;
+  height: 28px;
+}
+.wl-main {
+  flex: 1;
+  min-width: 0;
+}
+.wl-name {
+  min-height: 0;
+  padding: 2px 0 6px;
+}
+.wl-name strong {
+  font-size: 16px;
+}
+.wl-src {
+  color: var(--muted);
+}
+.wl-note {
+  display: block;
+  margin-top: 4px;
+  font-size: 13px;
+  color: var(--ink-2);
+}
+.wl-stars {
+  display: block;
+  margin-top: 2px;
+  color: #e0a100;
+  letter-spacing: 1px;
+}
+.wl-stars i {
+  font-style: normal;
+  color: var(--line);
+}
+.wl-btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.wl-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 36px;
+  padding: 4px 11px;
+  border: 1.5px solid var(--ink);
+  border-radius: 999px;
+  background: var(--white);
+  color: var(--ink);
+  font:
+    700 13px/1 Inter,
+    sans-serif;
+  text-decoration: none;
+}
+.wl-btn svg {
+  width: 15px;
+  height: 15px;
+}
+button.wl-been {
+  background: var(--lime);
+  color: #161616;
+}
+.wl-sheetthumb {
+  display: block;
+  max-height: 180px;
+  margin: 0 auto 10px;
+  border: var(--border);
+  border-radius: 14px;
+}
+.wl-rate span {
+  color: #e0a100;
+  letter-spacing: 1px;
+}
+
+/* ---------- milestone CSV upload ---------- */
+.ms-tools {
+  margin: 4px 0 10px;
+  padding-bottom: 12px;
+  border-bottom: 1.5px dashed var(--line);
+}
+.ms-tools .row {
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.ms-sum {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin: 8px 0;
+}
+.ms-sum > div {
+  padding: 10px 6px;
+  border: var(--border);
+  border-radius: 14px;
+  text-align: center;
+}
+.ms-sum strong {
+  display: block;
+  font: 800 22px/1.1 var(--head);
+}
+.ms-sum small {
+  font-weight: 700;
+  font-size: 12px;
+}
+:root[data-mode='dark'] .ms-sum .tint-lime {
+  color: #121211;
+}
+.ms-list {
+  margin: 4px 0 8px;
+  padding-left: 20px;
+  font-size: 14px;
+}
+.ms-list li {
+  margin: 3px 0;
+}
