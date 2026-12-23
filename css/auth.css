@@ -102,3 +102,17 @@
 .auth-card #authMessage:empty {
   display: none;
 }
+.auth-help {
+  margin: 4px 0 12px;
+  padding-left: 20px;
+  line-height: 1.5;
+}
+.auth-help li {
+  margin-bottom: 8px;
+}
+.auth-help code {
+  font-size: 12px;
+}
+#authForm[hidden] {
+  display: none !important;
+}

@@ -18,11 +18,12 @@ const defs = {
     ['notes', 'Profile notes', 'textarea'],
   ],
   template: [
-    ['title', 'Milestone / assessment', 'text', 1],
+    ['title', 'Milestone title (short)', 'text', 1],
+    ['desc', 'Description (optional)', 'textarea'],
     [
       'category',
       'Category',
-      'select:Developmental|Mathematics|English|Bahasa Malaysia|Iqra|Fine Motor|Self-care|Social & emotional|Communication|Gross motor|Other',
+      'select:Developmental|Mathematics|English|Bahasa Malaysia|Iqra|Fine Motor|Self-care|Social & emotional|Communication|Gross motor|Infant-Toddler|Practical Life|Sensorial|Language Arts|Geography|History|Cosmic Studies|Science|Visual Arts|Other',
     ],
     ['min', 'Minimum age (months)', 'number', 1],
     ['max', 'Maximum age (months)', 'number', 1],
@@ -370,7 +371,7 @@ function familyRender(v, html) {
   }
   if (v === 'Settings')
     html =
-      `<div class="card"><div class="row spread"><h2>Family management</h2>${btn('child', '＋ Add child')}</div>${children.map((c) => `<div class="item row spread"><strong>${esc(c.nickname || c.title)}</strong>${btn('child', 'Edit', c.id)}</div>`).join('')}</div><div class="card"><div class="row spread"><h2>Reusable milestone templates</h2>${btn('template', '＋ Template')}</div>${templates.map((t) => `<div class="item row spread"><div><strong>${esc(t.data.title)}</strong><small>${esc(t.data.min)}–${esc(t.data.max)} months</small></div>${btn('template', 'Edit', t.id)}</div>`).join('') || '<p class="empty">Add your own milestones and assessments.</p>'}</div>` +
+      `<div class="card"><div class="row spread"><h2>Family management</h2>${btn('child', '＋ Add child')}</div>${children.map((c) => `<div class="item row spread"><strong>${esc(c.nickname || c.title)}</strong>${btn('child', 'Edit', c.id)}</div>`).join('')}</div>${window.lsTemplatesCard ? window.lsTemplatesCard() : `<div class="card"><div class="row spread"><h2>Reusable milestone templates</h2>${btn('template', '＋ Template')}</div>${templates.map((t) => `<div class="item row spread"><div><strong>${esc(t.data.title)}</strong><small>${esc(t.data.min)}–${esc(t.data.max)} months</small></div>${btn('template', 'Edit', t.id)}</div>`).join('') || '<p class="empty">Add your own milestones and assessments.</p>'}</div>`}` +
       html;
   if (v === 'Modules')
     html = `<h2>All modules</h2><div class="grid launchpad">${tabs

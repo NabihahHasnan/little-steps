@@ -1,4 +1,4 @@
-const CACHE = 'little-steps-shell-v39-milestones';
+const CACHE = 'little-steps-shell-v40-milestones-view';
 const SHELL = [
   './',
   './index.html',
@@ -17,6 +17,7 @@ const SHELL = [
   './js/extras.js',
   './js/wishlist.js',
   './js/milestones-io.js',
+  './js/milestones-view.js',
   './assets/templates/milestone-templates.csv',
   './css/extras.css',
   './css/dashboard.css',

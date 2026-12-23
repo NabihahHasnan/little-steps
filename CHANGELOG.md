@@ -1,5 +1,15 @@
 # Changelog
 
+## 3.9 — Milestones redesign, delete, usernames
+
+- **Child → Milestones** is redesigned: a progress summary, coloured category groups that fold open, compact rows with a status pill, and filters (All, Not checked, Working on it, Achieved).
+- Tap a milestone to record a check in one tap. Earlier checks are listed there too, to edit or delete.
+- **Settings → Reusable milestone templates** can search, filter by category, select several, select all found, or **delete all** (type DELETE). Every delete can be undone straight after.
+- 9 new categories: Infant-Toddler, Practical Life, Sensorial, Language Arts, Geography, History, Cosmic Studies, Science and Visual Arts.
+- **Sign in with a username** (e.g. ibu or abi). Full emails still work. Run `database/username-login.sql` in Supabase to rename the accounts.
+- **Settings → Your account** shows who is signed in and has **Change password**.
+- Fixed: tapping empty space on a page redrew it and jumped to the top. This also stopped milestone groups from opening.
+
 ## 3.8 — Milestone templates from a spreadsheet
 
 - **Settings → Reusable milestone templates** gets **⇩ Base template**, **⇩ My milestones** and **⇧ Upload CSV**.

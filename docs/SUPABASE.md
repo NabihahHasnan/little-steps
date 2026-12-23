@@ -60,3 +60,7 @@ Authentication > URL Configuration: set Site URL to the deployed GitHub Pages UR
 
 ## Backups and archive safety
 Back up the database and storage separately. CSV is not a full backup. Verify ZIP downloads and keep a second backup before removing attachments. ZIPs are not encrypted; use external encryption for sensitive archives. See [features](FEATURES.md). Do not use real sensitive data until RLS, storage and both parent access tests pass.
+
+## Username sign-in
+
+Usernames map to private addresses on the reserved `.invalid` domain (`ibu` → `ibu@little-steps.invalid`). Run `database/username-login.sql` in the SQL Editor to rename existing accounts; it keeps the same user ids, so data and RLS are unaffected. There is no reset email: change passwords in Settings → Your account, or with step 2 of that file. Keep filled-in copies as `*.local.sql` (gitignored).

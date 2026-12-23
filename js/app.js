@@ -517,7 +517,8 @@ function exportCSV() {
 }
 document.addEventListener('click', async (e) => {
   let el = e.target.closest('[data-view],[data-act]');
-  if (!el || !authorized) return;
+  // <body data-view> only records the current page for CSS; a tap on it is not navigation.
+  if (!el || el === document.body || !authorized) return;
   if (el.dataset.view) {
     view = el.dataset.view;
     render();

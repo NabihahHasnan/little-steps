@@ -557,6 +557,37 @@
   mq.addEventListener?.('change', applyMode);
   applyMode();
 
+  // Signed-in parent: username and Change password (usernames have no inbox for reset emails).
+  function accountCard() {
+    if (!cloud || !user) return '';
+    let isUsername = String(user.email).endsWith('@' + LOGIN_DOMAIN);
+    return `<section class="card ds-settings"><h2>${svgIcon('user')} Your account</h2><p class="ls-note">Signed in as <b>${esc(usernameOf(user.email))}</b>${isUsername ? '' : '. To sign in with a username instead, run <code>database/username-login.sql</code> in Supabase'}.</p><form id="pwForm"><input type="text" name="username" autocomplete="username" value="${esc(usernameOf(user.email))}" hidden><label for="pwNew">New password</label><input id="pwNew" type="password" minlength="8" required autocomplete="new-password"><label for="pwAgain">Type it again</label><input id="pwAgain" type="password" minlength="8" required autocomplete="new-password"><p id="pwMsg" class="ls-note" role="status"></p><button type="submit">Change password</button></form></section>`;
+  }
+  document.addEventListener('submit', async (e) => {
+    if (e.target.id !== 'pwForm') return;
+    e.preventDefault();
+    let b = e.target.querySelector('[type=submit]'),
+      p = $('pwNew').value;
+    if (p.length < 8) return ($('pwMsg').textContent = 'Use at least 8 characters.');
+    if (p !== $('pwAgain').value)
+      return ($('pwMsg').textContent = 'The two passwords are different.');
+    b.disabled = true;
+    $('pwMsg').textContent = 'Saving…';
+    try {
+      check(await api.auth.updateUser({ password: p }));
+      e.target.reset();
+      $('pwMsg').textContent = '';
+      toast('Password changed. Use it next time you sign in.');
+    } catch (err) {
+      $('pwMsg').textContent = /reauthenticat|recent/i.test(err.message)
+        ? 'For safety, sign out and sign in again, then change the password straight away.'
+        : /same|different from the old/i.test(err.message)
+          ? 'That is your current password. Choose a new one.'
+          : friendly(err);
+    } finally {
+      b.disabled = false;
+    }
+  });
   function settingsCards() {
     let p = remPrefs(),
       perm = 'Notification' in window ? Notification.permission : 'unsupported',
@@ -756,7 +787,7 @@
     let out = prevRender(v, html),
       c = current();
     applyMode();
-    if (v === 'Settings') return settingsCards() + out;
+    if (v === 'Settings') return settingsCards() + accountCard() + out;
     if (!c) return out;
     let head = window.lsChildHeader ? window.lsChildHeader(v) : '',
       inject = (extra) =>

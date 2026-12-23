@@ -42,3 +42,6 @@ dist/
 # Design reference material (not part of the app)
 reference_*.png
 reference_*.mp4
+
+# Filled-in SQL with real emails or passwords (never commit)
+*.local.sql

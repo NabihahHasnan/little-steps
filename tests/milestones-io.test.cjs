@@ -100,3 +100,98 @@ assert.equal(p.errors.length, 3);
 assert.equal(p.warnings.length, 2);
 assert.match(planImport(parseCsv('foo,bar\n1,2'), []).errors[0], /headings/);
 console.log('PASS: upload preview finds new, changed, unchanged, duplicate and wrong rows.');
+
+const { filterTemplates } = ctx.window.LittleStepsMilestonesTest;
+const lib = [
+  {
+    id: 'a',
+    data: {
+      title: 'Carries a rug',
+      category: 'Practical Life',
+      min: '36',
+      max: '72',
+      method: 'Rug work',
+    },
+  },
+  {
+    id: 'b',
+    data: {
+      title: 'Builds the Pink Tower',
+      category: 'Sensorial',
+      min: '36',
+      max: '72',
+      method: '',
+    },
+  },
+  {
+    id: 'c',
+    data: { title: 'Rolls a rug', category: 'Practical Life', min: '24', max: '36', method: '' },
+  },
+];
+assert.equal(
+  filterTemplates(lib, '', 'All')
+    .map((t) => t.id)
+    .join(),
+  'c,b,a',
+  'sorted by age, then title',
+);
+assert.equal(filterTemplates(lib, 'RUG', 'All').length, 2);
+assert.equal(
+  filterTemplates(lib, 'rug work', 'All')
+    .map((t) => t.id)
+    .join(),
+  'a',
+  'searches how-to-check too; every word must match',
+);
+assert.equal(
+  filterTemplates(lib, '', 'Sensorial')
+    .map((t) => t.id)
+    .join(),
+  'b',
+);
+console.log('PASS: milestone manager search and category filter.');
+
+{
+  const { planImport: plan } = ctx.window.LittleStepsMilestonesTest;
+  const saved = [
+    {
+      id: 'k1',
+      data: {
+        title: 'Rolls a rug',
+        desc: 'Carries, unrolls and rolls a rug.',
+        category: 'Developmental',
+        min: '36',
+        max: '72',
+        method: '',
+      },
+    },
+  ];
+  let p = plan(
+    [
+      ['id', 'title', 'category', 'min_months', 'max_months', 'how_to_check'],
+      ['k1', 'Rolls a rug', 'Developmental', '36', '72', ''],
+    ],
+    saved,
+  );
+  assert.equal(p.same, 1, 'a sheet without a description column keeps the saved description');
+  p = plan(
+    [
+      ['id', 'title', 'description', 'category', 'min_months', 'max_months'],
+      ['k1', 'Rolls a rug', 'New words', 'Developmental', '36', '72'],
+    ],
+    saved,
+  );
+  assert.equal(p.update.length, 1);
+  assert.equal(p.update[0].data.desc, 'New words');
+  p = plan(
+    [
+      ['title', 'description', 'min_months', 'max_months'],
+      ['Pours water', 'From a jug into a cup', '24', '36'],
+    ],
+    [],
+  );
+  assert.equal(p.add[0].desc, 'From a jug into a cup');
+  console.log(
+    'PASS: milestone descriptions upload, update and are kept when the column is missing.',
+  );
+}
